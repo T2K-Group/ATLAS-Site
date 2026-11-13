@@ -237,7 +237,7 @@ img, svg { max-width: 100%; }
 .homepage-map-toolbar i { width: 7px; height: 7px; border-radius: 50%; background: var(--success); box-shadow: 0 0 0 4px rgba(6,118,71,.1); }
 .homepage-map-status { border-top: 1px solid var(--border); }
 .homepage-map-status strong { padding: 3px 6px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 8px; letter-spacing: .05em; text-transform: uppercase; }
-.homepage-live-map { width: 100%; height: 430px; z-index: 1; background: #e7edf3 url("images/product-home.png") center/cover no-repeat; }
+.homepage-live-map { width: 100%; height: 430px; z-index: 1; background: #e7edf3 url("images/product-home.webp") center/cover no-repeat; }
 .homepage-live-map .leaflet-control-attribution { font-size: 8px; }
 .homepage-live-map .leaflet-popup-content { margin: 0; width: auto !important; }
 .homepage-live-map .leaflet-popup-content-wrapper { overflow: hidden; padding: 0; border: 1px solid rgba(37,99,235,.16); border-radius: 14px; box-shadow: 0 18px 45px rgba(15,23,42,.18); }
@@ -264,7 +264,7 @@ img, svg { max-width: 100%; }
 .map-popup-metrics em { margin-top: 1px; color: #98a2b3; font-size: 8px; font-style: normal; }
 .map-popup-foot { padding: 7px 14px; border-top: 1px solid #e4e7ec; background: #f9fafb; color: #98a2b3; font-size: 8px; text-align: center; text-transform: uppercase; letter-spacing: .05em; }
 .history-map-frame { align-self: stretch; min-height: 510px; display: grid; grid-template-rows: auto minmax(0,1fr) auto; }
-.solutions-history-map { height: 100%; min-height: 430px; background-image: url("images/product-line.png"); }
+.solutions-history-map { height: 100%; min-height: 430px; background-image: url("images/product-line.webp"); }
 .history-point-icon { background: transparent !important; border: 0 !important; }
 .history-point-icon span { width: 27px; height: 27px; display: grid; place-items: center; border: 3px solid #fff; border-radius: 50%; background: #2563eb; color: #fff; font-size: 9px; font-weight: 900; box-shadow: 0 3px 9px rgba(15,23,42,.32); }
 .history-point-icon.current span { background: #067647; box-shadow: 0 0 0 5px rgba(6,118,71,.15),0 3px 9px rgba(15,23,42,.32); }
