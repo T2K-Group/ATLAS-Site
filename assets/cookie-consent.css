@@ -1,0 +1,56 @@
+.atlas-cookie-banner {
+  position: fixed;
+  z-index: 2000;
+  inset: auto auto max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  width: min(420px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  padding: 20px;
+  border: 1px solid #d8e0da;
+  border-radius: 8px;
+  background: #f7f8f4;
+  color: #142b32;
+  box-shadow: 0 8px 30px #142b3230;
+  font: 14px/1.45 Arial, Helvetica, sans-serif;
+}
+
+.atlas-cookie-banner[hidden], .atlas-cookie-banner [hidden] { display: none; }
+.atlas-cookie-banner h2 { margin: 0 0 8px; font-size: 21px; }
+.atlas-cookie-banner p { margin: 0 0 12px; }
+.atlas-cookie-current { font-weight: 700; }
+.atlas-cookie-actions, .atlas-cookie-links { display: flex; flex-wrap: wrap; gap: 8px 12px; }
+.atlas-cookie-banner .atlas-cookie-links { margin: 12px 0 0; font-size: 13px; }
+
+.atlas-cookie-actions button {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #17624b;
+  border-radius: 5px;
+  background: #17624b;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+.atlas-cookie-actions button:hover { background: #104b39; }
+.atlas-cookie-settings {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.atlas-cookie-banner :focus-visible, .atlas-cookie-settings:focus-visible {
+  outline: 3px solid #c17a22;
+  outline-offset: 2px;
+}
+
+@media print {
+  .atlas-cookie-banner, .atlas-cookie-settings { display: none; }
+}

@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>ATLAS | Ballot box tracking for election teams</title>
+  <style>
+    :root {
+      --ink: #142b32;
+      --muted: #52666b;
+      --paper: #f7f8f4;
+      --line: #d8e0da;
+      --green: #17624b;
+      --light-green: #e9eee7;
+      --dark-green: #173f36;
+      font: 10.5pt/1.4 Arial, Helvetica, sans-serif;
+      color: var(--ink);
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--light-green); }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2, h3 { line-height: 1.12; }
+    h2 { font-size: 21pt; letter-spacing: -.035em; }
+
+    .sheet {
+      width: min(210mm, 100%);
+      min-height: 296mm;
+      margin: 24px auto;
+      padding: 10mm 12mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 3mm;
+      background: var(--paper);
+      box-shadow: 0 12px 40px #142b3220;
+    }
+
+    .brand-row {
+      padding-bottom: 4mm;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 2.5mm;
+      font-size: 20pt;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: .08em;
+    }
+
+    .brand img { display: block; width: 10mm; height: 10mm; }
+    .brand small { display: block; margin-top: 1.2mm; font-size: 6.5pt; letter-spacing: .17em; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      align-items: center;
+      gap: 7mm;
+    }
+
+    .eyebrow {
+      color: var(--green);
+      font-size: 8pt;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 3mm 0 3.5mm;
+      font-size: 32pt;
+      line-height: 1;
+      letter-spacing: -.055em;
+    }
+
+    h1 span { display: block; color: var(--green); }
+    .intro { max-width: 93mm; font-size: 12pt; color: var(--muted); }
+    .hero-photo {
+      display: block;
+      width: 100%;
+      height: 56mm;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      border-radius: 2mm;
+    }
+
+    .benefits h2 { margin-bottom: 3.5mm; }
+    .benefit-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
+    .benefit-grid > div {
+      padding: 3mm 3.5mm 3.5mm;
+      border: 1px solid var(--line);
+      border-top: 2px solid var(--green);
+      border-radius: 0 0 1.5mm 1.5mm;
+      background: #fff;
+    }
+
+    .benefit-grid h3 { margin-bottom: 1.5mm; font-size: 11.5pt; }
+    .benefit-grid p { color: var(--muted); }
+
+    .deployment {
+      padding-block: 3mm;
+      border-block: 1px solid var(--line);
+    }
+
+    .deployment h2 { margin-bottom: 2mm; font-size: 16pt; }
+    .deployment-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5mm; }
+    .deployment h3 { margin-bottom: 1mm; font-size: 11.5pt; color: var(--green); }
+    .deployment p { color: var(--muted); }
+
+    .proof {
+      display: grid;
+      grid-template-columns: .65fr minmax(0, 1.35fr) auto;
+      align-items: center;
+      gap: 4mm;
+      padding: 5mm;
+      border-radius: 2mm;
+      background: var(--dark-green);
+      color: var(--paper);
+    }
+
+    .proof .eyebrow { color: #c6ddc5; }
+    .proof-number { display: block; margin: 1mm 0 .5mm; font-size: 38pt; line-height: 1; letter-spacing: -.06em; }
+    .proof-label { font-weight: 700; }
+    .proof-details { padding-left: 4mm; border-left: 1px solid #78998b; }
+    .proof-details h2 { margin-bottom: 1.5mm; font-size: 13pt; letter-spacing: -.015em; }
+
+    .invitation {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 4mm;
+      padding: 4.5mm 5mm;
+      border: 1px solid var(--line);
+      border-radius: 2mm;
+      background: var(--light-green);
+    }
+
+    .invitation h2 { margin-bottom: 1.5mm; }
+    .invitation .summary { color: var(--muted); }
+    .print-url { margin-top: 2mm; font-size: 10pt; font-weight: 700; overflow-wrap: anywhere; }
+    .invitation .print-url { color: var(--green); }
+    .qr-code { display: block; width: 28mm; height: 28mm; }
+
+    @media screen and (max-width: 630px) {
+      .sheet { margin: 0; min-height: 100vh; padding: 6mm; gap: 6mm; }
+      .hero { grid-template-columns: 1fr; gap: 4mm; }
+      .hero-photo { height: min(73mm, 65vw); }
+      .benefit-grid { grid-template-columns: 1fr; }
+      h1 { font-size: clamp(29pt, 8vw, 36pt); }
+    }
+
+    @media screen and (max-width: 540px) {
+      .proof { grid-template-columns: 1fr; gap: 3mm; }
+      .proof-details { padding: 3mm 0 0; border-top: 1px solid #78998b; border-left: 0; }
+      .deployment-grid, .invitation { grid-template-columns: 1fr; }
+    }
+
+    @page { size: A4 portrait; margin: 0; }
+
+    @media print {
+      body { background: #fff; }
+      .sheet {
+        margin: 0;
+        width: 210mm;
+        box-shadow: none;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .hero, .benefits, .deployment, .proof, .invitation { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main class="sheet">
+    <header class="brand-row">
+      <div class="brand">
+        <img src="assets/images/atlas-mark.svg" alt="" width="44" height="44">
+        <span>ATLAS<small>BY T2K GROUP</small></span>
+      </div>
+    </header>
+
+    <section class="hero" aria-labelledby="headline">
+      <div>
+        <p class="eyebrow">Ballot box tracking for election teams</p>
+        <h1 id="headline">From polling station <span>to count.</span></h1>
+        <p class="intro">Know where your ballot boxes are, spot delayed journeys and see arrivals at the count. ATLAS gives your team one shared view in near real time.</p>
+      </div>
+      <img class="hero-photo" src="assets/images/ballot-box.webp" alt="Ballot box" width="900" height="900">
+    </section>
+
+    <section class="benefits" aria-labelledby="benefits-heading">
+      <h2 id="benefits-heading">Keep track on polling day.</h2>
+      <div class="benefit-grid">
+        <div>
+          <h3>See where boxes are</h3>
+          <p>Trackers activate automatically on polling day and report to a shared dashboard at a configured interval. Multi-network connectivity helps where mobile coverage varies.</p>
+        </div>
+        <div>
+          <h3>Know when boxes arrive</h3>
+          <p>Get timestamped alerts when boxes leave polling stations or enter the count venue, and see which are still on the way.</p>
+        </div>
+        <div>
+          <h3>Keep a record for audit</h3>
+          <p>Review journey history and export location data as CSV, Excel or GeoJSON.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="proof" aria-labelledby="proof-heading">
+      <div>
+        <p class="eyebrow">2024 UK General Election</p>
+        <p><strong class="proof-number">149</strong><span class="proof-label">ballot boxes tracked</span></p>
+      </div>
+      <div class="proof-details">
+        <h2 id="proof-heading">Plymouth City Council</h2>
+        <p>Updates came in every 1 minute 6 seconds on average across roughly 1,000 km of combined movement. When one box was delayed, officers followed it from the polling station to the count.</p>
+        <p class="print-url">www.atlas-tracking.co.uk/studies/pcc</p>
+      </div>
+      <img class="qr-code" src="assets/images/atlas-plymouth-qr.svg" alt="Scan to read the Plymouth City Council case study" width="28" height="28">
+    </section>
+
+    <section class="deployment" aria-labelledby="deployment-heading">
+      <h2 id="deployment-heading">Two ways to deploy ATLAS</h2>
+      <div class="deployment-grid">
+        <div>
+          <h3>Self-service</h3>
+          <p>We ship numbered trackers and onboard your team. You fit the trackers, manage setup and return the devices after the election.</p>
+        </div>
+        <div>
+          <h3>Fully managed</h3>
+          <p>Our engineers install the trackers on site, configure alerts and monitoring, then handle device collection and the data export.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="invitation" aria-labelledby="invitation-heading">
+      <div>
+        <h2 id="invitation-heading">Request a demo or discuss a pilot</h2>
+        <p class="summary">Get a walkthrough of the dashboard or talk through what a pilot could look like for your next election.</p>
+        <p class="print-url">www.atlas-tracking.co.uk/contact/</p>
+      </div>
+      <img class="qr-code" src="assets/images/atlas-contact-qr.svg" alt="Scan to request a demo or discuss a pilot" width="28" height="28">
+    </section>
+  </main>
+</body>
+</html>
