@@ -6,6 +6,28 @@
 .deployment-options{margin-top:48px}.deployment-options>h2{font-size:32px}.deployment-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:26px}.deployment-card{padding:30px;border:1px solid var(--line);border-radius:8px;background:white}.deployment-card .eyebrow{margin-bottom:16px}.deployment-card h3{font-size:27px;margin:0 0 18px}.deployment-card>p:not(.eyebrow),.deployment-card li{font-size:15px;color:var(--muted)}.deployment-card ul{padding-left:20px;margin:24px 0 0}.deployment-card li+li{margin-top:14px}.deployment-card strong{color:var(--ink)}.workflow-detail-heading{margin-top:65px}@media(max-width:800px){.deployment-grid{grid-template-columns:1fr}.deployment-card{padding:24px}.workflow-detail-heading{margin-top:45px}}
 .screenshot-trigger{display:block;width:100%;padding:0;border:0;background:white;cursor:zoom-in}.screenshot-trigger:hover{filter:brightness(.97)}.screenshot-trigger:focus-visible{outline-offset:-4px}.preview-open{overflow:hidden}.image-preview{width:min(1500px,94vw);max-width:94vw;max-height:94vh;max-height:94dvh;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);box-shadow:0 25px 90px #0005;overflow:auto}.image-preview::backdrop{background:rgba(10,25,28,.82);backdrop-filter:blur(5px)}.preview-toolbar{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:14px 20px}.preview-toolbar h2{font-size:15px;letter-spacing:0;margin:0}.preview-close{border:1px solid var(--line);border-radius:5px;background:white;color:var(--ink);padding:8px 14px;cursor:pointer;font:inherit;font-size:14px}.preview-close:hover{background:#e9eee7}.preview-close span{margin-left:8px;font-size:20px;line-height:1}.preview-image{display:block;width:100%;height:auto;max-height:calc(94vh - 150px);max-height:calc(94dvh - 150px);object-fit:contain;background:white}.preview-caption{margin:0;padding:14px 20px;font-size:12px;color:var(--muted)}
 
+.workflow-screenshots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 780px;
+  margin-top: 24px;
+}
+
+.workflow-screenshots .product-shot {
+  margin: 0;
+}
+
+.workflow-content .product-shot-portrait {
+  max-width: 350px;
+}
+
+@media (max-width: 640px) {
+  .workflow-screenshots {
+    grid-template-columns: 1fr;
+  }
+}
+
 .brand {
   display: inline-flex;
   align-items: center;
