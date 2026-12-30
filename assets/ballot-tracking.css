@@ -64,4 +64,8 @@
 .benefits-attribution { max-width:850px; font-size:14px; color:var(--muted); }
 @media(max-width:800px) { .benefits-grid { grid-template-columns:1fr; } .benefits-grid>li { padding:24px; } }
 
-.platform-capabilities strong { font-size:22px; line-height:1.3; margin-block:8px; }
+.platform-features { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:36px; padding-block:44px; }
+.platform-features>div { min-width:0; padding-top:18px; border-top:3px solid var(--green); }
+.platform-features h2 { margin:0 0 14px; font-size:26px; line-height:1.2; letter-spacing:-.025em; }
+.platform-features p { margin:0; color:var(--muted); font-size:16px; line-height:1.65; max-width:34ch; }
+@media(max-width:800px) { .platform-features { grid-template-columns:1fr; gap:28px; padding-block:32px; } .platform-features p { max-width:56ch; } }
